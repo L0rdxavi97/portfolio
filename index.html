@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Javier Acedo — Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #0a0f1e;
+    --surface: #0d1428;
+    --border: #1a2540;
+    --accent: #00d4ff;
+    --accent2: #7b5ea7;
+    --accent3: #ff6b35;
+    --text: #e8eaf0;
+    --text-muted: #6b7a99;
+    --green: #00ff88;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* GRID BACKGROUND */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-logo span { color: var(--text-muted); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,94,167,0.1) 0%, transparent 70%);
+    bottom: 0;
+    left: 200px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 900px;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.8s 0.1s ease both;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero h1 .name-accent {
+    -webkit-text-stroke: 1px var(--accent);
+    color: transparent;
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 2rem 0 3rem;
+    max-width: 540px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-sub .highlight { color: var(--accent); }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .stat-num {
+    font-family: var(--sans);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    margin-left: auto;
+    max-width: 200px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .about-text strong { color: var(--text); }
+
+  .about-text p + p { margin-top: 1.25rem; }
+
+  .about-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-key {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .info-val {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* SKILLS */
+  .skills-bg {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: rgba(0,212,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 2px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+  }
+
+  .tag.purple {
+    background: rgba(123,94,167,0.08);
+    border-color: rgba(123,94,167,0.3);
+    color: #a78bca;
+  }
+
+  .tag.orange {
+    background: rgba(255,107,53,0.08);
+    border-color: rgba(255,107,53,0.25);
+    color: #ff9a71;
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    max-width: 800px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    padding: 0 0 3.5rem 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-role {
+    font-family: var(--sans);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-company {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .edu-card:hover { border-color: var(--accent2); }
+
+  .edu-card.active {
+    border-color: var(--green);
+  }
+
+  .edu-card.active::before {
+    content: 'CURSANDO';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-title {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  /* CONTACT */
+  .contact-bg {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-inner .section-header {
+    justify-content: center;
+  }
+
+  .contact-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.25s;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: rgba(0,212,255,0.05);
+  }
+
+  /* TERMINAL WIDGET */
+  .terminal {
+    background: #08111d;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #8bacc7;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  .terminal-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .t-prompt { color: var(--green); }
+  .t-cmd { color: var(--text); }
+  .t-out { color: var(--text-muted); }
+  .t-accent { color: var(--accent); }
+  .t-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+    animation: blink 1s infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">javier<span>.</span>acedo<span>()</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#education">Formación</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-label">Full-Stack Developer · IA & Big Data</div>
+    <h1>
+      Javier
+      <span class="name-accent">Acedo</span>
+    </h1>
+    <p class="hero-sub">
+      Desarrollador apasionado por la <span class="highlight">automatización</span>, 
+      las aplicaciones modernas y el aprendizaje continuo. 
+      Especialización activa en <span class="highlight">Inteligencia Artificial</span> y Big Data.
+    </p>
+    <div class="hero-cta">
+      <a href="https://github.com/L0rdxavi97" target="_blank" class="btn btn-primary">
+        ⌥ GitHub
+      </a>
+      <a href="mailto:jaaca97@gmail.com" class="btn btn-outline">
+        → Contáctame
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">2+</span>
+        <div class="stat-label">Años dev</div>
+      </div>
+      <div>
+        <span class="stat-num">2</span>
+        <div class="stat-label">Prácticas</div>
+      </div>
+      <div>
+        <span class="stat-num">10+</span>
+        <div class="stat-label">Tecnologías</div>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <div class="stat-label">Títulos FP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Soy <strong>Javier Acedo Caballero</strong>, desarrollador Full-Stack con formación sólida en aplicaciones multiplataforma y web, actualmente en proceso de especialización en <strong>Inteligencia Artificial y Big Data</strong>.</p>
+      <p>Me apasiona la <strong>automatización</strong> y la resolución de problemas reales mediante código. He trabajado con tecnologías QA en entornos profesionales y he desarrollado aplicaciones móviles con Flutter durante mis prácticas.</p>
+      <p>Creo en el <strong>aprendizaje continuo</strong> como pilar fundamental del desarrollo profesional. Siempre busco ir un paso más allá en cada proyecto que afronto.</p>
+    </div>
+    <div class="about-card reveal">
+      <div class="info-row">
+        <span class="info-key">Ubicación</span>
+        <span class="info-val">Fuente Obejuna, Córdoba 🇪🇸</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Email</span>
+        <span class="info-val">jaaca97@gmail.com</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">GitHub</span>
+        <span class="info-val">L0rdxavi97</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Idiomas</span>
+        <span class="info-val">ES (Nativo) / EN (B1)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Disponibilidad</span>
+        <span class="info-val" style="color: var(--green);">● Abierto a oportunidades</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Carnet</span>
+        <span class="info-val">Tipo B</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Stack & Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">Frontend</div>
+      <div class="skill-desc">Desarrollo de interfaces modernas y reactivas.</div>
+      <div class="tags">
+        <span class="tag">React</span>
+        <span class="tag">React Hooks</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Flutter</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛢️</div>
+      <div class="skill-name">Backend & DB</div>
+      <div class="skill-desc">Lógica de servidor y gestión de bases de datos.</div>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">IA & Big Data</div>
+      <div class="skill-desc">Procesamiento masivo de datos y modelos predictivos.</div>
+      <div class="tags">
+        <span class="tag purple">SPARK</span>
+        <span class="tag purple">Hadoop</span>
+        <span class="tag purple">Kafka</span>
+        <span class="tag purple">ML Models</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🐳</div>
+      <div class="skill-name">DevOps & QA</div>
+      <div class="skill-desc">Automatización, contenedores y testing.</div>
+      <div class="tags">
+        <span class="tag orange">Docker</span>
+        <span class="tag orange">Jira</span>
+        <span class="tag orange">Test Automation</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">💡</div>
+      <div class="skill-name">Soft Skills</div>
+      <div class="skill-desc">Capacidades que marcan la diferencia.</div>
+      <div class="tags">
+        <span class="tag">Creatividad</span>
+        <span class="tag">Curiosidad</span>
+        <span class="tag">Trabajo en equipo</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Mobile</div>
+      <div class="skill-desc">Apps multiplataforma nativas.</div>
+      <div class="tags">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+        <span class="tag">Cross-platform</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experiencia</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">MAR 2025 — JUN 2025</div>
+      <div class="timeline-role">Desarrollador Flutter</div>
+      <div class="timeline-company">Plenitas · Córdoba, España</div>
+      <div class="timeline-desc">
+        Desarrollo de una app interna de gestión de reuniones y reserva de salas para los equipos de la empresa. 
+        Primer acercamiento real a Flutter y Dart en un entorno profesional, entregando un producto funcional de principio a fin.
+      </div>
+      <div class="tags" style="margin-top:1rem">
+        <span class="tag">Flutter</span>
+        <span class="tag">Dart</span>
+        <span class="tag orange">Mobile App</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">MAR 2024 — JUN 2024</div>
+      <div class="timeline-role">QA Engineer (Prácticas)</div>
+      <div class="timeline-company">atmira · Córdoba, España</div>
+      <div class="timeline-desc">
+        Aprendizaje de tecnologías QA en un entorno empresarial real. 
+        Realización de tests de automatización en Jira, adquiriendo metodologías de aseguramiento de calidad del software.
+      </div>
+      <div class="tags" style="margin-top:1rem">
+        <span class="tag orange">QA</span>
+        <span class="tag orange">Jira</span>
+        <span class="tag orange">Test Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="skills-bg">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Formación</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card active reveal">
+      <div class="edu-year">OCT 2025 — ACTUALIDAD</div>
+      <div class="edu-title">Especialización en IA y Big Data</div>
+      <div class="edu-school">IES Gran Capitán · Córdoba</div>
+      <div class="tags" style="margin-top:1rem">
+        <span class="tag purple">IA</span>
+        <span class="tag purple">Big Data</span>
+        <span class="tag purple">ML</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">SEP 2024 — JUN 2025</div>
+      <div class="edu-title">Desarrollo de Aplicaciones Web (DAW)</div>
+      <div class="edu-school">IES Florencio Pintado · Peñarroya</div>
+      <div class="tags" style="margin-top:1rem">
+        <span class="tag">Web</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">PHP</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-year">SEP 2022 — JUN 2024</div>
+      <div class="edu-title">Desarrollo de Aplicaciones Multiplataforma (DAM)</div>
+      <div class="edu-school">IES Florencio Pintado · Peñarroya</div>
+      <div class="tags" style="margin-top:1rem">
+        <span class="tag">Java</span>
+        <span class="tag">Mobile</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="contact-inner">
+    <div class="section-header reveal" style="justify-content:center">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Contacto</h2>
+    </div>
+    <p class="contact-text reveal">
+      ¿Tienes un proyecto interesante o una oportunidad? 
+      Estoy siempre dispuesto a escuchar nuevas propuestas.
+    </p>
+
+    <div class="terminal reveal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <div><span class="t-prompt">javier@portfolio</span><span style="color:var(--text-muted)">:~$</span> <span class="t-cmd">whoami</span></div>
+      <div class="t-out">Full-Stack Developer | AI & Big Data Enthusiast</div>
+      <div style="margin-top:0.5rem"><span class="t-prompt">javier@portfolio</span><span style="color:var(--text-muted)">:~$</span> <span class="t-cmd">cat contact.json</span></div>
+      <div class="t-out">{</div>
+      <div class="t-out">&nbsp;&nbsp;"email": <span class="t-accent">"jaaca97@gmail.com"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;"github": <span class="t-accent">"L0rdxavi97"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;"location": <span class="t-accent">"Córdoba, España"</span>,</div>
+      <div class="t-out">&nbsp;&nbsp;"open_to_work": <span style="color:var(--green)">true</span></div>
+      <div class="t-out">}</div>
+      <div style="margin-top:0.5rem"><span class="t-prompt">javier@portfolio</span><span style="color:var(--text-muted)">:~$</span> <span class="t-cursor"></span></div>
+    </div>
+
+    <div class="contact-links reveal">
+      <a href="mailto:jaaca97@gmail.com" class="contact-link">
+        ✉ jaaca97@gmail.com
+      </a>
+      <a href="https://github.com/L0rdxavi97" target="_blank" class="contact-link">
+        ⌥ GitHub / L0rdxavi97
+      </a>
+      <a href="tel:+34697841902" class="contact-link">
+        ☎ +34 697 841 902
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Diseñado & desarrollado por <span style="color:var(--accent)">Javier Acedo Caballero</span> · 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
